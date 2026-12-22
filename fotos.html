@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fotos dos produtos | Catálogo ARKE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Galeria completa: mesma noite azul do catálogo. Um topo fixo com a marca,
+   uma faixa de botões flutuantes (uma cor por linha) e as fotos em grade. */
+:root {
+  color-scheme: dark;
+  --noite: #02041A; --marinho: #0A1245; --real: #1746E0; --eletrico: #2A7BFF; --ciano: #7CF0FF;
+  --tinta: #EEF2FF; --tinta-2: #A3AFD6; --fio: rgba(255, 255, 255, .12);
+  --essencial: #BCC6DE; --especial: #4FB2FF; --premium: #E6BE5A; --diamond: #7CF0FF; --lendaria: #9C86FF;
+  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --corpo: "Hanken Grotesk", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --mola: cubic-bezier(.3, 1.4, .5, 1); --suave: cubic-bezier(.2, .7, .2, 1);
+  --margem: clamp(14px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noite); color: var(--tinta); font-family: var(--corpo); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--ciano); outline-offset: 3px; border-radius: 4px; }
+[hidden] { display: none !important; }
+h1, h2 { font-family: var(--display); text-transform: uppercase; line-height: .92; margin: 0; letter-spacing: .005em; }
+p { margin: 0; }
+
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.aurora i { position: absolute; border-radius: 50%; animation: deriva 26s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { width: 90vmax; height: 90vmax; left: -30vmax; top: -40vmax; background: radial-gradient(closest-side, rgba(23, 70, 224, .6), transparent); }
+.aurora i:nth-child(2) { width: 70vmax; height: 70vmax; right: -30vmax; top: 20vh; background: radial-gradient(closest-side, rgba(25, 182, 255, .26), transparent); animation-duration: 33s; }
+@keyframes deriva { to { transform: translate3d(8vw, 6vh, 0) scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .aurora i { animation: none; } html { scroll-behavior: auto; } }
+
+/* Topo fixo: marca, botões das linhas, orçamento */
+.topo {
+  position: sticky; top: 10px; z-index: 20; margin: 10px var(--margem) 0;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px 14px;
+  padding: 10px 12px 10px 18px; border-radius: 18px;
+  background: rgba(4, 8, 40, .7); border: 1px solid var(--fio);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 40px rgba(0, 0, 20, .45);
+}
+.marca img { height: 32px; width: auto; }
+.voltar { justify-self: start; font-size: 14px; font-weight: 600; color: var(--tinta-2); text-decoration: none; padding: 7px 12px; border-radius: 999px; transition: color .3s, background .3s; }
+.voltar::before { content: "\2190  "; }
+.voltar:hover { color: var(--tinta); background: rgba(255, 255, 255, .08); }
+.botao {
+  display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: linear-gradient(135deg, var(--real), var(--eletrico)); color: #fff;
+  font-weight: 700; font-size: 15px; text-decoration: none; padding: 10px 18px; border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(23, 70, 224, .55), inset 0 1px 0 rgba(255, 255, 255, .35);
+  transition: transform .35s var(--mola), box-shadow .35s;
+}
+.botao::after { content: "\2192"; }
+.botao:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 12px 38px rgba(42, 123, 255, .8); }
+.filtros {
+  grid-column: 1 / -1; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
+  padding: 10px 2px 2px; border-top: 1px solid var(--fio); scroll-snap-type: x proximity;
+}
+.filtros::-webkit-scrollbar { display: none; }
+.filtros button {
+  flex: none; scroll-snap-align: start; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+  padding: 8px 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--t) 55%, transparent);
+  background: rgba(255, 255, 255, .04); color: var(--tinta); display: inline-flex; align-items: center; gap: 7px;
+  transition: background .3s, color .3s, transform .3s var(--mola), box-shadow .3s;
+}
+.filtros button i { width: 9px; height: 9px; border-radius: 50%; background: var(--t); box-shadow: 0 0 10px var(--t); }
+.filtros button small { font-size: 12px; font-weight: 600; color: var(--tinta-2); }
+.filtros button:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--t) 16%, transparent); }
+.filtros button[aria-pressed="true"] { background: var(--t); color: var(--noite); box-shadow: 0 0 20px color-mix(in srgb, var(--t) 55%, transparent); }
+.filtros button[aria-pressed="true"] i { background: var(--noite); box-shadow: none; }
+.filtros button[aria-pressed="true"] small { color: color-mix(in srgb, var(--noite) 70%, transparent); }
+.filtros .todos { --t: var(--ciano); }
+
+main { position: relative; z-index: 1; padding: clamp(28px, 4vw, 48px) var(--margem) 80px; }
+.cabeca { max-width: 760px; margin-bottom: clamp(20px, 3vw, 36px); }
+.cabeca .rotulo { font-size: 12.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
+.cabeca h1 { font-size: clamp(44px, 7vw, 84px); font-weight: 900; margin: 8px 0 10px; }
+.cabeca p { color: var(--tinta-2); }
+
+.sessao { scroll-margin-top: 150px; padding-top: 8px; margin-bottom: clamp(36px, 5vw, 64px); }
+.sessao h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; color: var(--t); display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.sessao h2 small { font-family: var(--corpo); text-transform: none; font-size: 15px; font-weight: 600; color: var(--tinta-2); letter-spacing: 0; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+@media (max-width: 520px) { .grade { grid-template-columns: 1fr 1fr; gap: 8px; } }
+.grade button {
+  padding: 0; border: 1px solid var(--fio); border-radius: 16px; background: rgba(255, 255, 255, .04);
+  cursor: zoom-in; aspect-ratio: 1 / 1; overflow: hidden;
+  transition: transform .5s var(--mola), box-shadow .5s, border-color .4s;
+  animation: surge .6s var(--suave) both; animation-delay: calc(var(--i, 0) * 25ms);
+}
+.grade img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.grade button:hover { transform: translateY(-5px) scale(1.02); border-color: var(--t); box-shadow: 0 18px 44px color-mix(in srgb, var(--t) 30%, transparent); }
+.espera { min-height: 60vh; }
+@keyframes surge { from { opacity: 0; transform: translateY(14px); } }
+
+/* Foto ampliada, com setas para passar */
+.ampliar { position: fixed; inset: 0; z-index: 50; background: rgba(2, 4, 26, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: grid; place-items: center; padding: 16px 64px; }
+.ampliar figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+.ampliar img { max-height: calc(100vh - 100px); object-fit: contain; border-radius: 12px; }
+.ampliar figcaption { font-size: 15px; color: var(--tinta-2); }
+.ampliar .fechar { position: absolute; top: 12px; right: 14px; background: #fff; color: var(--marinho); border: 0; font: inherit; font-weight: 700; font-size: 14px; padding: 9px 16px; border-radius: 999px; cursor: pointer; }
+.ampliar .seta { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--fio); background: rgba(255, 255, 255, .1); color: #fff; font-size: 22px; cursor: pointer; }
+.ampliar .seta:hover { background: rgba(255, 255, 255, .22); }
+.ampliar .ant { left: 10px; } .ampliar .prox { right: 10px; }
+@media (max-width: 600px) { .ampliar { padding: 16px 8px 70px; } .ampliar .seta { top: auto; bottom: 12px; transform: none; } .ampliar .ant { left: calc(50% - 56px); } .ampliar .prox { right: calc(50% - 56px); } }
+@media (max-width: 700px) { .topo { grid-template-columns: auto 1fr; } .topo .botao { display: none; } .voltar { justify-self: end; } }
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i></div>
+
+<header class="topo">
+  <a class="marca" href="index.html"><img src="logo.png" alt="ARKE, voltar ao catálogo" width="220" height="150"></a>
+  <a class="voltar" id="voltar" href="index.html">Voltar ao catálogo</a>
+  <a class="botao" id="zap" hidden>Pedir orçamento</a>
+  <nav class="filtros" id="filtros" aria-label="Escolher linha ou produto"></nav>
+</header>
+
+<main>
+  <div class="cabeca">
+    <p class="rotulo">Catálogo ARKE</p>
+    <h1 id="titulo">Fotos</h1>
+    <p id="sub"></p>
+  </div>
+  <div id="sessoes"></div>
+</main>
+
+<div class="ampliar" id="ampliar" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fechar" id="fechar" type="button">Fechar</button>
+  <button class="seta ant" id="ant" type="button" aria-label="Foto anterior">&#8592;</button>
+  <figure><img id="amp-img" alt=""><figcaption id="amp-leg"></figcaption></figure>
+  <button class="seta prox" id="prox" type="button" aria-label="Próxima foto">&#8594;</button>
+</div>
+
+<script src="dados.js"></script>
+<script>
+(function () {
+  var C = window.CATALOGO;
+  function el(tag, attrs, filhos) {
+    var n = document.createElement(tag);
+    for (var k in attrs || {}) { if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (filhos || []).forEach(function (f) { if (f) n.appendChild(f); });
+    return n;
+  }
+  // Linhas de troféu primeiro, depois os produtos; só entra quem tem foto
+  var grupos = C.linhas.map(function (l) { return { id: l.id, nome: l.nome, cor: "var(--" + l.id + ")", fotos: l.fotos, linha: true }; })
+    .concat((C.produtos || []).map(function (p) { return { id: p.id, nome: p.nome, cor: p.cor, fotos: p.fotos }; }))
+    .filter(function (g) { return g.fotos && g.fotos.length; });
+  var total = grupos.reduce(function (s, g) { return s + g.fotos.length; }, 0);
+
+  var filtros = document.getElementById("filtros"), sessoes = document.getElementById("sessoes"),
+      titulo = document.getElementById("titulo"), sub = document.getElementById("sub"), voltar = document.getElementById("voltar");
+  var botoes = {};
+  function botao(id, nome, cor, n, extra) {
+    var b = el("button", { type: "button", "aria-pressed": "false", style: "--t:" + cor, "class": extra || "" }, [el("i"), document.createTextNode(nome + " "), el("small", { text: String(n) })]);
+    b.addEventListener("click", function () { if (location.hash !== "#" + id) location.hash = id; else mostrar(id); });
+    filtros.appendChild(b); botoes[id] = b;
+  }
+  botao("todos", "Ver todos", "var(--ciano)", total, "todos");
+  grupos.forEach(function (g) { botao(g.id, g.nome, g.cor, g.fotos.length); });
+
+  // Ampliação com setas, dentro da linha aberta
+  var amp = document.getElementById("ampliar"), ampImg = document.getElementById("amp-img"), ampLeg = document.getElementById("amp-leg"),
+      lista = [], pos = 0, ultimoFoco = null;
+  function ver(i) {
+    pos = (i + lista.length) % lista.length;
+    ampImg.src = lista[pos].arquivo; ampImg.alt = lista[pos].legenda || "";
+    ampLeg.textContent = (lista[pos].legenda || "") + "  ·  " + (pos + 1) + " de " + lista.length;
+  }
+  function abrir(fotos, i) { ultimoFoco = document.activeElement; lista = fotos; amp.hidden = false; ver(i); document.getElementById("fechar").focus(); }
+  function fechar() { amp.hidden = true; if (ultimoFoco) ultimoFoco.focus(); }
+  document.getElementById("fechar").addEventListener("click", fechar);
+  document.getElementById("ant").addEventListener("click", function () { ver(pos - 1); });
+  document.getElementById("prox").addEventListener("click", function () { ver(pos + 1); });
+  amp.addEventListener("click", function (e) { if (e.target === amp) fechar(); });
+  document.addEventListener("keydown", function (e) {
+    if (amp.hidden) return;
+    if (e.key === "Escape") fechar(); else if (e.key === "ArrowLeft") ver(pos - 1); else if (e.key === "ArrowRight") ver(pos + 1);
+  });
+  var toqueX = null;
+  amp.addEventListener("touchstart", function (e) { toqueX = e.touches[0].clientX; }, { passive: true });
+  amp.addEventListener("touchend", function (e) { if (toqueX === null) return; var d = e.changedTouches[0].clientX - toqueX; if (Math.abs(d) > 50) ver(pos + (d < 0 ? 1 : -1)); toqueX = null; });
+
+  function preencher(sec, g) {
+    var grade = el("div", { "class": "grade" });
+    g.fotos.forEach(function (f, i) {
+      var leg = f.legenda || g.nome;
+      var b = el("button", { type: "button", "aria-label": "Ampliar foto " + (i + 1) + ": " + leg, style: "--t:" + g.cor + ";--i:" + (i % 24) },
+        [el("img", { src: f.arquivo.replace("fotos/", "fotos/mini/"), alt: leg, loading: "lazy", decoding: "async" })]);
+      b.addEventListener("click", function () { abrir(g.fotos, i); });
+      grade.appendChild(b);
+    });
+    sec.appendChild(grade); sec.classList.remove("espera");
+  }
+  function sessao(g, preguicosa) {
+    var sec = el("section", { "class": "sessao", id: "s-" + g.id, style: "--t:" + g.cor }, [
+      el("h2", {}, [document.createTextNode(g.nome + " "), el("small", { text: g.fotos.length + " fotos" })])
+    ]);
+    if (preguicosa) sec.classList.add("espera"); else preencher(sec, g);
+    sec._g = g;
+    return sec;
+  }
+
+  // "Ver todos": as sessões entram uma após a outra, carregando as fotos quando chegam perto da tela
+  var carregador = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && e.target.classList.contains("espera")) { preencher(e.target, e.target._g); carregador.unobserve(e.target); } });
+  }, { rootMargin: "600px 0px" }) : null;
+  var espia = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting || modo !== "todos") return;
+      var id = e.target.id.slice(2);
+      Object.keys(botoes).forEach(function (k) { if (k !== "todos") botoes[k].style.outline = k === id ? "2px solid var(--t)" : ""; });
+      botoes[id].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+    });
+  }, { rootMargin: "-40% 0px -55% 0px" }) : null;
+
+  var modo = "";
+  function mostrar(id) {
+    var g = grupos.filter(function (x) { return x.id === id; })[0];
+    if (!g) id = "todos";
+    modo = id;
+    Object.keys(botoes).forEach(function (k) { botoes[k].setAttribute("aria-pressed", String(k === id)); botoes[k].style.outline = ""; });
+    botoes[id].scrollIntoView({ block: "nearest", inline: "center" });
+    sessoes.textContent = "";
+    if (espia) espia.disconnect();
+    if (g) {
+      titulo.textContent = g.nome;
+      sub.textContent = g.fotos.length + " fotos de " + (g.linha ? "troféus da linha " + g.nome : g.nome.toLowerCase()) + " já feitos pela ARKE. Toque numa foto para ampliar.";
+      voltar.href = "index.html#" + g.id;
+      var unica = sessao(g, false); unica.querySelector("h2").hidden = true; sessoes.appendChild(unica);
+      document.title = g.nome + " | Fotos | Catálogo ARKE";
+    } else {
+      titulo.textContent = "Todas as fotos";
+      sub.textContent = total + " fotos de troféus e produtos já feitos pela ARKE, linha por linha. Use os botões acima para pular direto para uma linha.";
+      voltar.href = "index.html";
+      grupos.forEach(function (x, i) {
+        var s = sessao(x, i > 0 && !!carregador);
+        sessoes.appendChild(s);
+        if (i > 0 && carregador) carregador.observe(s);
+        if (espia) espia.observe(s);
+      });
+      document.title = "Fotos | Catálogo ARKE";
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1)); });
+  mostrar(location.hash.slice(1) || "todos");
+
+  var zap = ((C.contato && C.contato.whatsapp) || "").replace(/\D/g, "");
+  if (zap) {
+    var a = document.getElementById("zap");
+    a.href = "https://wa.me/" + zap + "?text=" + encodeURIComponent("Olá! Vi as fotos no catálogo da ARKE e quero um orçamento.");
+    a.target = "_blank"; a.rel = "noopener"; a.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
