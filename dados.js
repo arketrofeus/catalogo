@@ -462,7 +462,6 @@ window.CATALOGO = {
         { arquivo: "fotos/essencial-091.jpg", legenda: "Troféu da linha Essencial" },
         { arquivo: "fotos/essencial-092.jpg", legenda: "Troféu da linha Essencial" },
         { arquivo: "fotos/essencial-093.jpg", legenda: "Troféu da linha Essencial" },
-        { arquivo: "fotos/essencial-094.jpg", legenda: "Troféu da linha Essencial" },
         { arquivo: "fotos/essencial-095.jpg", legenda: "Troféu da linha Essencial" },
         { arquivo: "fotos/essencial-096.jpg", legenda: "Troféu da linha Essencial" },
         { arquivo: "fotos/essencial-097.jpg", legenda: "Troféu da linha Essencial" },
@@ -662,7 +661,8 @@ window.CATALOGO = {
         { arquivo: "fotos/especial-148.jpg", legenda: "Troféu da linha Especial" },
         { arquivo: "fotos/especial-149.jpg", legenda: "Troféu da linha Especial" },
         { arquivo: "fotos/especial-150.jpg", legenda: "Troféu da linha Especial" },
-        { arquivo: "fotos/especial-151.jpg", legenda: "Troféu da linha Especial" }
+        { arquivo: "fotos/especial-151.jpg", legenda: "Troféu da linha Especial" },
+        { arquivo: "fotos/especial-152.jpg", legenda: "Troféu da linha Especial" }
       ]
     },
     {
